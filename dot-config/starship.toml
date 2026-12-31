@@ -1,0 +1,67 @@
+# Pipes ╰─ ╭─
+# Powerline symbols                               
+# Wedges 🭧🭒 🭣🭧🭓
+# Random noise 🬖🬥🬔🬗
+# Cool stuff 󰜥   
+
+# New line at the start of the prompt
+add_newline = true
+
+format = """
+[╭─](bold fg:005)$directory $git_branch$git_status $fill $status $cmd_duration
+[╰─](bold fg:005)$character"""
+
+[directory]
+style = "fg:240 bg:005"
+format = '[█](bold fg:005)[󰉋 $path]($style)[](bold fg:005)'
+home_symbol = "~"
+read_only = "  "
+truncation_length = 5
+truncation_symbol = "~/.../"
+truncate_to_repo = false
+fish_style_pwd_dir_length = 4
+
+[git_branch]
+style = "fg:005 bg:#394260"
+format = '[](bold fg:#394260)[$symbol$branch(:$remote_branch)]($style)'
+symbol = "󰘬 "
+truncation_length = 12
+truncation_symbol = ""
+
+[git_status]
+style = "fg:005 bg:#394260"
+format = '[($staged$modified$renamed$deleted$untracked$stashed)]($style)[](bold fg:#394260)'
+staged = ' [+$count](fg:190 bg:#394260)'
+modified = ' [~$count](fg:075 bg:#394260)'
+renamed = " [R$count](fg:165 bg:#394260)"
+deleted = ' [-$count](fg:196 bg:#394260)'
+untracked = " [U$count](fg:081 bg:#394260)"
+stashed = " [S$count](fg:141 bg:#394260)"
+
+[fill]
+symbol = ' '
+
+[status]
+disabled = false
+style = "bold fg:160"
+success_style = "bold fg:034"
+failure_style = "bold fg:160"
+format = "[$symbol$signal_name$common_meaning$maybe_int]($style)"
+
+pipestatus = true
+pipestatus_separator = "|"
+pipestatus_segment_format = "[$status]($style)"
+pipestatus_format = "$pipestatus( => [$signal_name$common_meaning$maybe_int]($style))"
+
+symbol = "✘ "
+sigint_symbol = "✘ "
+signal_symbol = "✘ "
+
+[character]
+success_symbol = "[❯](bold fg:005)"
+error_symbol = "[❯](bold fg:005)"
+vimcmd_symbol = "[❮](bold fg:129)"
+
+[cmd_duration]
+min_time = 2_000
+format = '[](bold fg:252)[󰪢 $duration](bold bg:252 fg:235)[](bold fg:252)'

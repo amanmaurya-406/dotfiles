@@ -6,7 +6,7 @@
 alias history='builtin history 0'
 alias h='builtin history 0'
 
-# enable color support of ls, less and man, and also add handy aliases
+# enable color support and also add handy aliases
 if [ -x /usr/bin/dircolors ]; then
     test -r ~/.dircolors && eval "$(dircolors -b ~/.dircolors)" || eval "$(dircolors -b)"
 
@@ -45,12 +45,14 @@ fi
 
 # Alias for eza
 if [[ -x "$(command -v eza)" ]]; then
-    alias ls='eza --classify --color=always --icons=always --group-directories-first'
-    alias l.='eza -lhA --color=always --icons=always --group-directories-first | grep " \."'
-    alias ll='eza -lh --color=always --icons=always --group-directories-first'
-    alias la='eza -A --color=always --icons=always --group-directories-first'
-    alias lla='eza -lhA --color=always --icons=always --group-directories-first'
-    alias tree='eza --tree --color=always --icons=always --group-directories-first'
+    alias ls='eza --classify --color --icons --group-directories-first'
+    alias l.='eza -lhA --color --icons --group-directories-first | grep " \."'
+    alias ll='eza -lh --color --icons --group-directories-first --git'
+    alias la='eza -A --color --icons --group-directories-first'
+    alias lt='eza -lhA --color --icons --group-directories-first --total-size'
+    alias lla='eza -lhA --color --icons --group-directories-first'
+    alias tree='eza --tree --color --icons --group-directories-first'
+    alias ltree='eza -lhA --tree --color --icons --group-directories-first'
 fi
 
 # Alias for git
@@ -72,7 +74,14 @@ alias gnt='git tag -a'
 # Some other usefull aliases
 alias c='clear'
 alias x='exit'
+
+# Modern replacement for some useful commands
 alias cat='bat'
+alias df='duf'
+alias du='dust -r --dim'
+alias ps='procs'
+
+# Make it easy to use
 alias stow='command stow --dotfiles'
 alias gdb='gdb -q'
 alias diff='kitten diff'

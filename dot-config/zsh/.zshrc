@@ -1,12 +1,3 @@
-# Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.config/zsh/.zshrc.
-# Initialization code that may require console input (password prompts, [y/n]
-# confirmations, etc.) must go above this block; everything else may go below.
-if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
-  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
-fi
-
-
-
 #######################################################
 # Shell Parameters
 #######################################################
@@ -34,7 +25,7 @@ TIMEFMT=$'\033[36mUser:\033[0m    %U
 #######################################################
 
 HISTFILE="$XDG_STATE_HOME/zsh/history"
-HISTORY_IGNORE='(ls*|cd*|z*|pwd|exit|history*|cd -*|sudo reboot)'
+HISTORY_IGNORE='(ls*|cd*|z*|pwd|c|clear|x|exit|h*|history*|sudo reboot)'
 HISTSIZE=10000
 SAVEHIST=8000
 
@@ -60,7 +51,7 @@ setopt INTERACTIVE_COMMENTS   # allow comments in interactive shell
 setopt MAGIC_EQUAL_SUBST      # enable filename expansion for arguments of the form ‘anything=expression’
 setopt NO_NOMATCH             # hide error message if there is no match for the pattern
 setopt NOTIFY                 # report the status of background jobs immediately
-setopt NUMERIC_GLOB_SORT      # sort file10 after file9, note after file1
+setopt NUMERIC_GLOB_SORT      # sort file10 after file9, not after file1
 setopt PROMPT_SUBST           # enable command substitution in prompt
 
 
@@ -74,6 +65,9 @@ eval "$(zoxide init zsh)"
 
 # Initialize fuzzy finder
 eval "$(fzf --zsh)"
+
+# Starship prompt
+eval "$(starship init zsh)"
 
 
 
@@ -94,7 +88,7 @@ source "$ZDOTDIR/key-bindings.zsh"
 source "$ZDOTDIR/plugins.zsh"
 
 # Prompt/theme
-source "$ZDOTDIR/prompt.zsh"
+# source "$ZDOTDIR/prompt.zsh"
 
 # enable command-not-found if installed
 if [ -f /etc/zsh_command_not_found ]; then

@@ -24,3 +24,6 @@ export GPG_TTY=$(tty)
 
 # ---------------- TERMINAL TYPE --------------------
 export TERM="xterm-256color"
+
+# ----------------- EZA COLORS ----------------------
+export EZA_COLORS="or=1;31:bO=1;31"
