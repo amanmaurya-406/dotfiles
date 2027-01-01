@@ -3,25 +3,29 @@ return {
   event = { 'BufWritePre' },
   cmd = { 'ConformInfo' },
 
-  keys = {},
+  keys = {
+    {
+      '<leader>F',
+      function()
+        require('conform').format { async = true, lsp_format = 'fallback' }
+      end,
+      desc = 'Format buffer',
+    },
+  },
 
   opts = {
     notify_on_error = true,
 
     format_on_save = function(bufnr)
-      local ft = vim.bo[bufnr].filetype
+      local disabled = { 'lua', 'c', 'cpp', 'rust' }
 
-      -- Disable only for truly problematic languages if you want
-      if ft == 'c' or ft == 'cpp' then
-        return {
-          timeout_ms = 500,
-          lsp_fallback = false, -- use clang-format only
-        }
+      if vim.tbl_contains(disabled, vim.bo[bufnr].filetype) then
+        return nil
       end
 
       return {
         timeout_ms = 500,
-        lsp_fallback = true,
+        lsp_format = 'fallback',
       }
     end,
 
@@ -29,11 +33,12 @@ return {
       lua = { 'stylua' },
       c = { 'clang_format' },
       cpp = { 'clang_format' },
-      -- Conform can also run multiple formatters sequentially
-      -- python = { "isort", "black" },
-      --
-      -- You can use 'stop_after_first' to run the first available formatter from the list
-      -- javascript = { "prettierd", "prettier", stop_after_first = true },
+      python = { 'ruff_format' },
+      rust = { 'rustfmt' },
+
+      -- Conform can also run multiple formatters sequentially and You can use
+      -- 'stop_after_first' to run the first available formatter from the list
+      -- python = { 'isort', 'black', stop_after_first = true },
     },
   },
 }
