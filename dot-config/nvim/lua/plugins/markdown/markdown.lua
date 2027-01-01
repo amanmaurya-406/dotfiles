@@ -9,6 +9,12 @@ return {
   },
 
   opts = {
-    completions = { lsp = { enabled = true } },
+    heading = {
+      position = 'inline',
+    },
+
+    completions = {
+      lsp = { enabled = true }
+    },
   },
 }

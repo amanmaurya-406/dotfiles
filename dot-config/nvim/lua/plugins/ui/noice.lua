@@ -48,6 +48,7 @@ return {
           filter = { pattern = '^:%s*!', icon = '$', lang = 'bash' },
           lua = { pattern = { '^:%s*lua%s+', '^:%s*lua%s*=%s*', '^:%s*=%s*' }, icon = ' ', lang = 'lua' },
           help = { pattern = '^:%s*he?l?p?%s+', icon = '󰋖 ' },
+          rename = { pattern = '^:IncRename ', icon = '󰑕 '},
         },
       },
 

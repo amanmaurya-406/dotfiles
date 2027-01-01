@@ -1,7 +1,7 @@
 return {
   {
     'folke/tokyonight.nvim',
-    priority = 1000, -- Make sure to load this before all the other start plugins.
+    priority = 1000,
     enabled = true,
 
     config = function()
@@ -25,23 +25,6 @@ return {
       })
 
       vim.cmd.colorscheme 'tokyonight-moon' -- 'tokyonight-storm', 'tokyonight-night', or 'tokyonight-day'
-    end,
-  },
-  {
-    'catppuccin/nvim',
-    name = 'catppuccin',
-    priority = 1000,
-    enabled = false,
-
-    config = function()
-      require('catppuccin').setup {
-        styles = {
-          comments = { 'italic' },
-          conditionals = { 'italic' },
-        },
-      }
-
-      vim.cmd.colorscheme 'catppuccin-mocha' -- catppuccin-latte, catppuccin-frappe, catppuccin-macchiato
     end,
   },
 }
