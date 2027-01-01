@@ -47,7 +47,26 @@ return {
   {
     'folke/todo-comments.nvim',
     cmd = { 'TodoTrouble', 'TodoTelescope' },
-    opts = {},
+
+    opts = {
+      keywords = {
+        NOTE = {
+          alt = { 'INFO', 'DOCS', 'EXPLAIN' },
+        },
+
+        REVIEW = {
+          icon = ' ',
+          color = 'warning', -- can be "error", "warning", "info", "hint", "default", "test", or a hex code like "#ff9e64"
+          alt = { 'REFACTOR', 'CLEANUP' },
+        },
+
+        SAFETY = {
+          icon = ' ',
+          color = 'warning',
+          alt = { 'UNSAFE', 'INVARIANT' },
+        },
+      },
+    },
 
     keys = {
       {
@@ -64,10 +83,7 @@ return {
         end,
         desc = 'Previous Todo Comment',
       },
-      { '<leader>xt', '<cmd>Trouble todo toggle<cr>', desc = 'Todo (Trouble)' },
-      { '<leader>xT', '<cmd>Trouble todo toggle filter = {tag = {TODO,FIX,FIXME}}<cr>', desc = 'Todo/Fix/Fixme (Trouble)' },
-      { '<leader>st', '<cmd>TodoTelescope<cr>', desc = 'Todo' },
-      { '<leader>sT', '<cmd>TodoTelescope keywords=TODO,FIX,FIXME<cr>', desc = 'Todo/Fix/Fixme' },
+      { '<leader>t', '<cmd>TodoTelescope<cr>', desc = 'Todo telescope' },
     },
   },
 }
