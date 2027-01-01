@@ -70,11 +70,6 @@ vim.keymap.set('v', '<A-k>', ":<C-u>execute \"'<,'>move '<-\" . (v:count1 + 1)<c
 
 -- vim.keymap.set('n', '<leader>x', '<cmd>!chmod +x %<CR>', { silent = true, desc = 'Makes the file e[X]ecutable' })
 
--- Incremental rename
--- vim.keymap.set('n', '<leader>rn', function()
---   return ':IncRename ' .. vim.fn.expand '<cword>'
--- end, { expr = true, desc = 'Incremental [R]e[N]ame' })
-
 -- Open manpage for the word under cursor
 vim.keymap.set('n', '<leader>m', function()
   vim.cmd('vertical Man ' .. vim.fn.expand '<cword>')
@@ -115,3 +110,22 @@ end, { desc = 'Delete Buffers to the Right' })
 -- j/k move by wrapped lines unless a count is given
 vim.keymap.set('n', 'j', 'v:count == 0 ? "gj" : "j"', { expr = true })
 vim.keymap.set('n', 'k', 'v:count == 0 ? "gk" : "k"', { expr = true })
+
+-- find & replace
+vim.keymap.set('n', '<leader>rr', ':%s//g<Left><Left>', { desc = 'Replace all' })
+vim.keymap.set('n', '<leader>rc', ':%s//gc<Left><Left><Left>', { desc = 'Replace with confirmation' })
+
+-- Replace the word under the cursor throughout the file
+vim.keymap.set('n', '<leader>rw', function()
+  local word = vim.fn.expand '<cword>'
+  vim.ui.input({ prompt = "Replace '" .. word .. "' with: " }, function(replacement)
+    if replacement == nil then
+      return
+    end
+    local escaped_word = vim.fn.escape(word, [[\/.*$^~[]])
+    local escaped_replacement = vim.fn.escape(replacement, [[\/&]])
+    vim.cmd('%s/\\<' .. escaped_word .. '\\>/' .. escaped_replacement .. '/gc')
+  end)
+end, {
+  desc = 'Replace word under cursor',
+})

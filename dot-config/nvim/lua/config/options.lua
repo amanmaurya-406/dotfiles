@@ -1,78 +1,60 @@
--- Enable line number
+-- Line and layout
 vim.opt.number = true
 vim.opt.relativenumber = true
+vim.opt.signcolumn = 'yes'      -- keep signcolumn on by default
+vim.opt.cursorline = true       -- highlight the current line
+vim.opt.scrolloff = 10          -- keep context above and below the cursor
 
--- Highlight which line your cursor is on
-vim.opt.cursorline = true
+-- Wrapping and whitespace
+vim.opt.wrap = true             -- wrap long lines
+vim.opt.breakindent = true      -- wrapped line repeats indent
+vim.opt.list = true
+vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣', }
 
--- Set tab width to 4
+-- Indentation
 vim.opt.tabstop = 4
 vim.opt.shiftwidth = 4
-vim.opt.expandtab = true
+vim.opt.expandtab = true        -- use spaces when <Tab> is inserted
+vim.opt.smartindent = true
 
--- Configure how new splits should be opened
+-- Search
+vim.opt.ignorecase = true       -- case-insensitive
+vim.opt.smartcase = true        -- unless you type a capital
+
+-- Folding
+vim.opt.foldmethod = 'indent'   -- fold based on indentation
+vim.opt.foldenable = true       -- enable folding by default
+vim.opt.foldlevel = 99          -- keep everything open unless folded manually
+
+-- Splits and UI
 vim.opt.splitbelow = true
 vim.opt.splitright = true
+vim.opt.winborder = "rounded"   -- borders on floating windows
+vim.opt.showmode = false        -- assumes statusline shows the current mode
+vim.opt.cmdheight = 0           -- hide the command-line bar entirely when not in use
 
--- Enable mouse mode, can be useful for resizing splits for example!
-vim.opt.mouse = 'a'
+-- Input and timing
+vim.opt.mouse = 'a'             -- Enable mouse support in all modes
+vim.opt.updatetime = 250        -- Decrease update time
+vim.opt.timeoutlen = 1500       -- Decrease mapped sequence wait time
 
--- Don't show the mode, since it's already in the status line
-vim.opt.showmode = false
-vim.schedule(function()
+-- Files and clipboard
+vim.opt.undofile = true         -- save undo information in a file
+vim.opt.confirm = true          -- ask instead of failing on :q
+vim.schedule(function()         -- deferred to avoid slowing startup
   vim.opt.clipboard = 'unnamedplus'
 end)
 
--- Enable break indent
-vim.opt.breakindent = true
+-- Remember folds and cursor position
+vim.opt.viewoptions = { 'folds', 'cursor' }
 
--- Save undo history
-vim.opt.undofile = true
+-- Open files and URLs without waiting on xdg-open (linux only)
+local open = vim.ui.open
 
--- Persistent undo (save undo history across sessions)
-vim.opt.undofile = true
-vim.opt.undodir = vim.fn.stdpath 'state' .. '/undo'
-
--- Case-insensitive searching UNLESS \C or one or more capital letters in the search term
-vim.opt.ignorecase = true
-vim.opt.smartcase = true
-
--- Keep signcolumn on by default
-vim.opt.signcolumn = 'yes'
-
--- Decrease update time
-vim.opt.updatetime = 250
-
--- Decrease mapped sequence wait time
-vim.opt.timeoutlen = 1500
-
-vim.opt.list = true
-vim.opt.listchars = {
-  tab = 'a ',
-  trail = '·',
-  nbsp = '␣',
-}
-
--- Preview substitutions live, as you type!
-vim.opt.inccommand = 'nosplit'
-
--- Minimal number of screen lines to keep above and below the cursor.
-vim.opt.scrolloff = 10
-
--- if performing an operation that would fail due to unsaved changes in the buffer (like `:q`),
--- instead raise a dialog asking if you wish to save the current file(s)
--- See `:help 'confirm'`
-vim.opt.confirm = true
-
--- folding options
-vim.opt.foldmethod = 'indent' -- fold based on indentation
-vim.opt.foldenable = true -- enable folding by default
-vim.opt.foldlevel = 99 -- keep everything open unless folded manually
-
--- Adds a trailing newline to every file on save — it's true by default
--- vim.opt.fixendofline = false
-
--- hide the command-line bar entirely when not in use
-vim.opt.cmdheight = 0
-
-vim.opt.termguicolors = true
+---@diagnostic disable-next-line: duplicate-set-field
+vim.ui.open = function(path, opts)
+  if not (opts and opts.cmd) then
+    opts = { cmd = { 'sh', '-c', 'xdg-open "$1" >/dev/null 2>&1 &', 'sh' } }
+  end
+  return open(path, opts)
+end
