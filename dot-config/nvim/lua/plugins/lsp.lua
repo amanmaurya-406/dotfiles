@@ -20,6 +20,7 @@ return {
       { 'WhoIsSethDaniel/mason-tool-installer.nvim' },
       { 'j-hui/fidget.nvim', opts = {} },
       { 'saghen/blink.cmp' },
+      { 'smjonas/inc-rename.nvim', opts = {}, }
     },
 
     config = function()
@@ -32,8 +33,10 @@ return {
       require('mason-tool-installer').setup {
         ensure_installed = {
           'lua-language-server',
-          'clangd',
           'stylua',
+          'basedpyright',
+          'ruff',
+          'rust-analyzer',
         },
       }
 
@@ -46,12 +49,13 @@ return {
       vim.api.nvim_create_autocmd('LspAttach', {
         group = vim.api.nvim_create_augroup('lsp-attach', { clear = true }),
         callback = function(event)
-          local map = function(lhs, rhs, desc, mode)
+          local map = function(lhs, rhs, desc, mode, opts)
             mode = mode or 'n'
-            vim.keymap.set(mode, lhs, rhs, {
+            opts = vim.tbl_extend('force', {
               buffer = event.buf,
               desc = 'LSP: ' .. desc,
-            })
+            }, opts or {})
+            vim.keymap.set(mode, lhs, rhs, opts)
           end
 
           map('gO', function()
@@ -72,8 +76,10 @@ return {
           map('grt', function()
             require('telescope.builtin').lsp_type_definitions()
           end, '[G]oto [T]ype Definition')
+          map('grn', function()
+            return ':IncRename ' .. vim.fn.expand('<cword>')
+          end, '[R]e[n]ame with preview', { 'n', 'x' }, { expr = true })
 
-          map('grn', vim.lsp.buf.rename, '[R]e[n]ame')
           map('gra', vim.lsp.buf.code_action, '[G]oto Code [A]ction', { 'n', 'x' })
           map('grD', vim.lsp.buf.declaration, '[G]oto [D]eclaration')
 
@@ -156,6 +162,8 @@ return {
             return diagnostic.message
           end,
         },
+
+        update_in_insert = false,
       }
     end,
   },

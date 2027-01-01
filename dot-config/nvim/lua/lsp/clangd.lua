@@ -11,9 +11,10 @@ function M.setup(capabilities)
     }),
 
     cmd = {
-      'clangd',
-      '--query-driver=/usr/bin/gcc,/usr/bin/clang',
+      '/usr/bin/clangd',
+      '--query-driver=/usr/bin/gcc,/usr/bin/g++,/usr/bin/clang',
       '--clang-tidy',
+      '--log=error',
     },
 
     init_options = {
